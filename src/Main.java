@@ -2208,6 +2208,12 @@ s2 → новый объект в куче
 
 
 
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+
+    }
+}
 //1. Создать строку "Hello, World!" и вывести её длину.
 
 //2. Дана строка. Вывести первый и последний символ.
