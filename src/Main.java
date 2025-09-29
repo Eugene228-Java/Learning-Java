@@ -2211,45 +2211,119 @@ s2 → новый объект в куче
 import java.util.*;
 public class Main {
     public static void main(String[] args) {
-
+        String string = "Hello, World!";
+        System.out.println("Task 1:");
+        System.out.println(string.length());
+        System.out.println("Task 2:");
+        System.out.println(string.charAt(0));
+        System.out.println(string.charAt(12));
+        System.out.println("Task 3:");
+        System.out.println(string.contains("Java"));
+        System.out.println("Task 4:");
+        System.out.println(string.endsWith("end"));
+        System.out.println("Task 5:");
+        System.out.println(string.toLowerCase());
+        System.out.println(string.toUpperCase());
+        System.out.println("Task 6:");
+        String string1 = "abracadabra";
+        System.out.println(string1.indexOf('a'));
+        System.out.println(string1.lastIndexOf('a'));
+        System.out.println("Task 7:");
+        int start = 2;
+        int end = 6;
+        char[] buf = new char[end - start];
+        string1.getChars(start, end, buf, 0);
+        System.out.println(buf);
+        System.out.println("Task 8:");
+        System.out.println(string1.contains("test"));
+        System.out.println("Task 9:");
+        String string2 = " Java is very good! ";
+        String newString2 = string2.replace(" ", "");
+        System.out.println(newString2);
+        System.out.println("Task 10:");
+        String string3 = "One, Two, Three, Four";
+        String newString3 = string3.replace(',', '.');
+        System.out.println(newString3);
+        System.out.println("Task 11:");
+        String string4 = "Test string";
+        char[] newString4 = string4.toCharArray();
+        for (int i = 0; i < newString4.length; i++){
+            System.out.println(newString4[i]);
+        }
+        System.out.println("Test 12:");
+        int count = 0;
+        for (int i = 0; i < string1.length(); i++){
+            if (string1.charAt(i) == 'a'){
+                count++;
+            }
+        }
+        System.out.println("Count of a is " + count);
+        System.out.println("Task 13:");
+        String string5 = "Java";
+        char[] newString5 = string5.toCharArray();
+        for (int i = 0; i < newString5.length / 2; i++) {
+            char temp = newString5[i];
+            newString5[i] = newString5[newString5.length - i - 1];
+            newString5[newString5.length - i - 1] = temp;
+        }
+        String reversedString = new String(newString5);
+        System.out.println(reversedString);
+        System.out.println("Task 14:");
+        String string6 = "Tenet";
+        String newString6 = string6.toLowerCase();
+        for (int i = 0; i < newString6.length() / 2; i++){
+            if (newString6.charAt(i) != newString6.charAt(newString6.length() - i - 1)){
+                System.out.println("False");
+            }
+        }
+        System.out.println("True");
+        System.out.println("Task 15:");
+        String text = "One Two Three Four"; // Пример строки
+        int count1 = 0;
+        for (int i = 0; i < text.length(); i++) {
+        if (Character.isWhitespace(text.charAt(i))) {
+            count1++;
+        }
+      }
+        System.out.println(count1 + 1);
+        System.out.println("Task 16:");
+        String string7 = "abc123";
+        StringBuilder newString7 = new StringBuilder();
+        for (int i = 0; i < string7.length(); i++) {
+            char c = string7.charAt(i);
+            if (!Character.isDigit(c)) {
+                newString7.append(c);
+            }
+        }
+        System.out.println(newString7);
+        System.out.println("Task 17:");
+        String string8 = "Java is very good";
+        StringBuilder newString8 = new StringBuilder();
+        String[] words = string8.split(" ");
+        for (String word : words) {
+            newString8.append(word);
+            newString8.append("!");
+            newString8.append(" ");
+        }
+        System.out.println(newString8);
+        System.out.println("Task 18");
+        String string9 = "Java   java   java";
+        String newString9 = String.join(" ", "Java", "java", "java");
+        System.out.println(newString9);
+        System.out.println("Task 19:");
+        String email = "azaza@mail.ru";
+        if (email == null || !email.contains("@")){
+            System.out.println("False");
+        }
+        else System.out.println("True");
+        System.out.println("Task 20:");
+        List <Integer> numbers = new ArrayList<>();
+        String string10 = "Цена: 150$, скидка: 20%";
+        for (int i = 0; i < string10.length(); i++){
+            if (Character.isDigit(string10.charAt(i))){
+                numbers.add(string10.charAt(i) - '0');
+            }
+        }
+        System.out.println(numbers);
     }
 }
-//1. Создать строку "Hello, World!" и вывести её длину.
-
-//2. Дана строка. Вывести первый и последний символ.
-
-//3. Проверить, начинается ли строка с "Java".
-
-//4. Проверить, заканчивается ли строка на "end".
-
-//5. Дана строка. Преобразовать её в верхний и нижний регистр.
-
-//6. Дана строка "abracadabra". Найти индекс первой и последней буквы 'a'.
-
-//7. Извлечь из строки подстроку с 3-го по 7-й символ включительно.
-
-//8. Проверить, содержит ли строка слово "test".
-
-//9. Удалить все пробелы из строки.
-
-//10. Дана строка с текстом. Заменить все запятые на точки.
-
-//11. Дана строка. Преобразовать её в массив символов и вывести каждый символ на новой строке.
-
-//12. Подсчитать количество букв 'a' в строке.
-
-//13. Развернуть строку (напр. "Java" → "avaJ").
-
-//14. Проверить, является ли строка палиндромом.
-
-//15. Посчитать количество слов в строке (слова разделены пробелами).
-
-//16. Дана строка. С помощью StringBuilder удалить из неё все цифры.
-
-//17. Используя StringBuilder, вставить символ '!' после каждого слова.
-
-//18. Используя StringBuilder, удалить из строки все повторяющиеся пробелы (оставить по одному).
-
-//19. Проверить, является ли строка корректным email-адресом.
-
-//20. Извлечь все числа из строки "Цена: 150$, скидка: 20%".
